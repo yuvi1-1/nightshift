@@ -98,7 +98,17 @@ carries on. If it died between acting and saving the result, it asks again with 
 
 ## Results
 
-1,000 simulated rotations, 20,000 incidents. Fixed rules stand in for the model here, so this measures **the memory, not Claude**:
+**With Claude** (Sonnet 5.6, the same 12 incidents with and without memory):
+
+| Tool calls to clear the alert | No memory | Memory |
+|---|---|---|
+| Fault seen before | 13.7 | **9.2** |
+| New fault | 16.3 | **14.8** |
+
+Both solved all 12 with no wrong actions, and memory was never slower on any of them. This is one run, so the size of the gap is a
+first estimate.
+
+**The memory on its own** (20,000 simulated incidents, with fixed rules in place of Claude):
 
 | | No memory | Trusted blindly | Checked first |
 |---|---|---|---|
@@ -108,9 +118,10 @@ carries on. If it died between acting and saving the result, it asks again with 
 | Tool calls for a fault never seen before | **6.0** | 10.7 | 7.0 |
 
 The past incident was among the first suggestions 98.4% of the time. All 4,146 suggested fixes that no longer worked were marked
-as changed, and so were 3.6% of those that still did. [Full results and what they do not show](docs/RESULTS.md).
+as changed, and so were 3.6% of those that still did.
 
-`nightshift bench --live` runs Claude with and without memory on the same incidents. No live results are published yet.
+[Every incident, and what these results do not show](docs/RESULTS.md). To repeat them: `nightshift bench` and
+`nightshift bench --live`.
 
 ## Tests
 
